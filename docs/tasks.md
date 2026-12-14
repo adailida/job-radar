@@ -170,5 +170,6 @@ Changes since the MVP, one PR each, newest last.
 - [x] **Per-source coverage:** each source tracks the dates it fully covered, in the manifest (version 3); a source that failed, was skipped or came back empty although its count found jobs catches up in the next run from its own window, while the others go on from the last run. The terminal and the report's header give each source's dates when they differ; older manifests count as covering every source they list
 - [x] **JobsPipe day by day:** one query per search and day, so phrase searches don't time out; counts are real, and an empty day its count said had jobs fails the source so the next run catches up
 - [x] **Run progress:** a start banner and a live line per step (in place on a terminal, one line per update otherwise), with live counts for fetch, describe and the Claude steps; `--quiet` or `verbose: false` turns it off
+- [x] **Fast Forward page size:** the Getro search now refuses more than 50 jobs a page (HTTP 422 since early December 2026), so Fast Forward asks for 50; the tests' fake board refuses more, like the real one
 - [ ] **Trend breakdowns:** market trends by sector, domain and job type, the gap left by the acceptance pass (design.md section 10, "Breakdowns")
 - [ ] **Deferred tasks:** 11c (keywords) and 12 (terminal prompts), above
