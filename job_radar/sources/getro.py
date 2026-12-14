@@ -32,7 +32,7 @@ class GetroSource:
 
     name = "getro"
     SEARCH = "https://api.getro.com/api/v2/collections/{network}/search/jobs"
-    PAGE_SIZE = 200  # the most the search returns per page
+    PAGE_SIZE = 50  # the most the search allows per page; more gets HTTP 422
     BOARDS = {"997": "Fast Forward"}  # the boards known by name, by network id
 
     def __init__(self, network: str, client: BoardClient, progress: Progress | None = None) -> None:

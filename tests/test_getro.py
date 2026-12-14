@@ -99,7 +99,10 @@ def page(jobs: list[dict], count: int) -> dict:
 
 
 class Board:
-    """A fake Getro search: answers with set pages, or fails a set number of times first."""
+    """A fake Getro search: answers with set pages, or fails a set number of times first.
+
+    Like the real search, it refuses more than 50 jobs a page.
+    """
 
     def __init__(self, pages: list[dict], failures: list[int | Exception] | None = None):
         self._pages = pages
@@ -113,7 +116,10 @@ class Board:
             if isinstance(failure, Exception):
                 raise failure
             return httpx.Response(failure)
-        index = json.loads(request.content)["page"]
+        query = json.loads(request.content)
+        if query["hits_per_page"] > 50:
+            return httpx.Response(422, json={"error": ["hits_per_page: must be <= 50"]})
+        index = query["page"]
         self.asked.append(index)
         return httpx.Response(200, json=self._pages[index])
 
